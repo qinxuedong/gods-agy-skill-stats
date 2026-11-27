@@ -1,0 +1,13 @@
+# Python 缓存与构建产物
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# 本地环境与临时文件
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+*.log

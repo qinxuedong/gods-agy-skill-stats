@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- 留白约 10% 的高对比度透明背景图标，适配浅色/深色主题 -->
+  <rect x="14" y="14" width="100" height="100" rx="22" fill="#0F172A" stroke="#2DD4BF" stroke-width="4"/>
+  <!-- 统计柱状图：象征技能调用频次梯队 -->
+  <rect x="32" y="68" width="14" height="28" rx="4" fill="#64748B"/>
+  <rect x="53" y="48" width="14" height="48" rx="4" fill="#14B8A6"/>
+  <rect x="74" y="32" width="14" height="64" rx="4" fill="#2DD4BF"/>
+  <!-- 右上角诊断星芒：象征健康度扫描与瘦身识别 -->
+  <path d="M97 26L99.8 33.2L107 36L99.8 38.8L97 46L94.2 38.8L87 36L94.2 33.2Z" fill="#F59E0B"/>
+</svg>

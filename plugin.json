@@ -1,0 +1,21 @@
+{
+  "name": "gods-agy-skill-stats",
+  "displayName": "Gods AGY Skill Stats",
+  "version": "1.0.0",
+  "description": "Analyze Antigravity skill usage frequency from local conversation transcripts, audit context budget health, and safely archive zombie skills.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "qinxuedong",
+    "url": "https://github.com/qinxuedong"
+  },
+  "homepage": "https://github.com/qinxuedong/gods-agy-skill-stats",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qinxuedong/gods-agy-skill-stats"
+  },
+  "suggestedPrompts": [
+    "分析我当前的 Antigravity 技能使用排行与上下文健康度",
+    "排查从未调用过的僵尸技能并生成瘦身建议",
+    "预览将零调用的散装技能安全归档到 archived-skills"
+  ]
+}
