@@ -45,8 +45,29 @@
 
 纯 Python 3 标准库实现，无需安装任何第三方依赖，**本地直接运行不消耗任何模型 Token**：
 
+### 方式一：独立小窗 + 全局快捷键（推荐，Windows）
+
+通过 [launch_ui.py](scripts/launch_ui.py) 可自动完成：**探测 `127.0.0.1:8765` 是否运行 → 未运行则用 `pythonw.exe` 无黑框后台拉起 → 以 Edge / Chrome `--app` 模式打开无地址栏独立小窗**。
+
+1. **安装快捷方式与快捷键（仅需执行一次）**：
+   ```powershell
+   # 在插件目录或仓库下运行（默认在开始菜单创建快捷方式，并绑定全局快捷键 Ctrl+Alt+G）
+   python "$env:USERPROFILE\.gemini\config\plugins\gods-agy-skill-stats\scripts\launch_ui.py" --install-shortcut
+   ```
+   可选参数：
+   - `--hotkey "Ctrl+Alt+K"`：自定义全局快捷键；
+   - `--desktop`：同时在桌面也放一份快捷方式；
+   - `--port 9000`：自定义监听端口（默认 `8765`）。
+
+2. **日常怎么用？**
+   - 直接按 **`Ctrl + Alt + G`**，即可从任何窗口秒弹「Gods AGY Skill Stats」独立浮窗；
+   - 或者按 `Win` 键搜索 `Gods AGY Skill Stats` 打开（也可右键「**固定到任务栏**」，以后点任务栏图标一键呼出）；
+   - 快捷方式位置：`%APPDATA%\Microsoft\Windows\Start Menu\Programs\Gods AGY Skill Stats.lnk`（删除或右键属性可随时改键）。
+
+### 方式二：手动命令行启动
+
 ```bash
-# 启动本地可视化 Web 看板（默认 http://127.0.0.1:8765/ ，自动打开浏览器）
+# 直接启动本地 Web 看板（默认 http://127.0.0.1:8765/ ，自动打开默认浏览器）
 python scripts/ui.py
 
 # 自定义端口且不自动打开浏览器

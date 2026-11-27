@@ -18,6 +18,7 @@ if SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, SCRIPTS_DIR)
 
 import analyzer
+import launch_ui
 import slimmer
 import ui
 
@@ -211,6 +212,28 @@ class TestAnalyzerAndSlimmer(unittest.TestCase):
             with urlopen(req_restore) as resp:
                 restored = json.loads(resp.read().decode("utf-8"))
                 self.assertEqual(restored["restored_count"], 1)
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_launch_ui_detection_and_app_command(self):
+        # 未启动端口返回 False
+        self.assertFalse(launch_ui.is_server_running(port=59991, timeout=0.1))
+
+        # 构造 --app 命令格式正确
+        cmd = launch_ui.build_app_window_command(
+            "C:\\Edge\\msedge.exe", "http://127.0.0.1:8765/"
+        )
+        self.assertEqual(cmd[0], "C:\\Edge\\msedge.exe")
+        self.assertIn("--app=http://127.0.0.1:8765/", cmd)
+
+        # 端口已在运行时，is_server_running 返回 True
+        server = ui.create_server(host="127.0.0.1", port=0, home=self.home)
+        port = server.server_address[1]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            self.assertTrue(launch_ui.is_server_running(host="127.0.0.1", port=port))
         finally:
             server.shutdown()
             server.server_close()

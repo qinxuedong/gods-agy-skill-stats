@@ -21,7 +21,7 @@ python "<plugin_dir>/scripts/analyzer.py" --top 25
 - `--zombies`：聚焦零调用僵尸技能清单；
 - `--workspace "<workspace_path>"`：一并扫描工作区 `<workspace>/.agents/skills/`；
 - `--json`：输出完整结构化 JSON 供进一步筛选；
-- 若用户希望打开可视化面板浏览或交互归档，可运行 `python "<plugin_dir>/scripts/ui.py"` 启动本地 Web 看板（默认 `http://127.0.0.1:8765/`）。
+- 若用户希望打开可视化面板浏览或交互归档，可运行 `python "<plugin_dir>/scripts/launch_ui.py"` 启动无地址栏独立浮窗（默认 `http://127.0.0.1:8765/`），或使用 `--install-shortcut` 绑定全局快捷键 `Ctrl+Alt+G`。
 
 ### 2. 呈现分析报表
 
