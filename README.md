@@ -41,12 +41,18 @@
    - “分析我当前的 Antigravity 技能使用排行与上下文健康度”
    - “排查从未调用过的僵尸技能并生成瘦身建议”
 
-## CLI 快速上手
+## CLI 与本地 Web 面板快速上手
 
-纯 Python 3 标准库实现，无需安装任何第三方依赖：
+纯 Python 3 标准库实现，无需安装任何第三方依赖，**本地直接运行不消耗任何模型 Token**：
 
 ```bash
-# 查看技能排行与健康度报表
+# 启动本地可视化 Web 看板（默认 http://127.0.0.1:8765/ ，自动打开浏览器）
+python scripts/ui.py
+
+# 自定义端口且不自动打开浏览器
+python scripts/ui.py --port 9000 --no-open
+
+# 查看技能排行与健康度报表（CLI）
 python scripts/analyzer.py --top 25
 
 # 仅聚焦零调用僵尸技能

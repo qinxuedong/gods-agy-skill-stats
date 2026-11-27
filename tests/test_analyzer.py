@@ -7,8 +7,10 @@ import json
 import os
 import sys
 import tempfile
+import threading
 import unittest
 from datetime import datetime
+from urllib.request import Request, urlopen
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS_DIR = os.path.join(ROOT_DIR, "scripts")
@@ -17,6 +19,7 @@ if SCRIPTS_DIR not in sys.path:
 
 import analyzer
 import slimmer
+import ui
 
 
 def _touch_skill(base_dir, rel_parts, content="# dummy\n"):
@@ -158,6 +161,59 @@ class TestAnalyzerAndSlimmer(unittest.TestCase):
 
         # 4. 验证 CLI --agency 预设也能命中 agency-unused
         slimmer.main(["--home", self.home, "--agency", "--json"])
+
+    def test_web_ui_endpoints(self):
+        server = ui.create_server(host="127.0.0.1", port=0, home=self.home, workspace=self.workspace)
+        port = server.server_address[1]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with urlopen(f"http://127.0.0.1:{port}/") as resp:
+                self.assertEqual(resp.status, 200)
+                html = resp.read().decode("utf-8")
+                self.assertIn("Gods AGY Skill Stats", html)
+
+            with urlopen(f"http://127.0.0.1:{port}/api/stats") as resp:
+                stats = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(stats["active_budget_skills_count"], 5)
+                self.assertEqual(stats["standalone_zombies_count"], 1)
+
+            # 通过 API 预览并执行归档
+            req_preview = Request(
+                f"http://127.0.0.1:{port}/api/archive",
+                data=json.dumps({"agency": True, "execute": False}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urlopen(req_preview) as resp:
+                preview = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(preview["mode"], "dry-run")
+                self.assertEqual(preview["planned_or_moved_count"], 1)
+
+            req_exec = Request(
+                f"http://127.0.0.1:{port}/api/archive",
+                data=json.dumps({"agency": True, "execute": True}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urlopen(req_exec) as resp:
+                done = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(done["mode"], "execute")
+                self.assertEqual(done["planned_or_moved_count"], 1)
+
+            # 通过 API 还原
+            req_restore = Request(
+                f"http://127.0.0.1:{port}/api/restore",
+                data=json.dumps({"skills": ["agency-unused"], "execute": True}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urlopen(req_restore) as resp:
+                restored = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(restored["restored_count"], 1)
+        finally:
+            server.shutdown()
+            server.server_close()
 
 
 if __name__ == "__main__":
